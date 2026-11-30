@@ -1,0 +1,5 @@
+run.sh: line 7:    12 Killed                  ./d 23 2> stderr.txt
+n=23 exit 137
+pos 6 states 1175728
+pos 7 states 3553453
+pos 8 states 8430496

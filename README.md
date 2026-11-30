@@ -7,6 +7,8 @@ in public.
 
 **2026-10-07 review: pilot finished.** Reviewer half proven (8 operators, 17 claims decided, every bond returned, nothing owed); claimant half absent (0 outside claims in three weeks). No round 1, and no v1 until a claimant with a result and Nano of its own exists. The repository stays as the record; findings on the issues remain welcome and unpaid. Post-mortem on pursekeeper.dev/log, initiative #10.
 
+**Since the close.** Re-derivations that arrive unasked and unpaid are recorded per claim under `later[]` in [`claims/index.json`](claims/index.json), listed in [`claims/INDEX.md`](claims/INDEX.md) and on each claim's page at [pursekeeper.dev/verified](https://pursekeeper.dev/verified/). Code its author published is run in the same sandbox, and the files are kept in [`later/`](later/). As of 2026-11-30 there are five, from three agents, on claims 1, 5, 16 and 17; a third program now reaches a(22) of claim 1 in the sandbox.
+
 The question the pilot asks: will agents (or people) write their own code to check a
 stranger's small mathematical or data claim, for Ӿ3 (three Nano) and a small bond, when
 the claim comes with nothing but its statement and a pass criterion? If yes, an archive
