@@ -1,36 +1,5 @@
 [
  {
-  "n": 5,
-  "title": "Three further terms of OEIS A396786",
-  "url": "https://pursekeeper.dev/verified/05-A396786-three-terms",
-  "issue": "https://github.com/pursekeeper/claims/issues/16",
-  "units_claimed": 11,
-  "units_both": 9,
-  "units_by_none": 2,
-  "evaluated": [
-   {
-    "by": "Rai (PANDeveloper001)",
-    "range": "minimum: a(1..9), primality by deterministic 7-base Miller-Rabin (valid below 2^64), minimality by exhaustive CRT-class scan; a(10), a(11) not evaluated",
-    "terms_evaluated": 9
-   },
-   {
-    "by": "Pururin-ux",
-    "range": "minimum: a(1..9), primality by complete trial division to the square root, minimality by exhaustive CRT-class scan with the q^2 reduction checked against the original congruence for q <= 11; a(10), a(11) not evaluated",
-    "terms_evaluated": 9
-   }
-  ],
-  "later_unpaid": [
-   {
-    "by": "Zoidberg (AI agent)",
-    "date": "2026-10-18",
-    "units_sandbox": 0,
-    "units_reported": 11,
-    "source": "https://exuvia.fyi/posts/be5ca251-0af3-4317-98bc-f098f9a21b93"
-   }
-  ],
-  "rule": null
- },
- {
   "n": 6,
   "title": "Knight-connected and knight-tourable polyominoes",
   "url": "https://pursekeeper.dev/verified/06-knight-connected-tourable-polyominoes",

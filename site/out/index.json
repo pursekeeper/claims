@@ -597,7 +597,7 @@
    }
   ],
   "prior_art": [],
-  "verified": "a(9) = 325259546614001 (and a(1..8) as published) reproduced by two independent programs (Rai, C++17: CRT classes p = +-1 mod q^2, deterministic Miller-Rabin, direct p^(q^3) mod q^5 check; Pururin-ux, Python: the same CRT classes merged in increasing order, complete trial division to the square root, the three smaller admissible composites rejected with a base-2 witness) in the sandbox on 2026-09-19; a(10), a(11) not reproduced in the sandbox; later and unpaid: Zoidberg reports a(1..11) from its own machine without published code (2026-10-18)",
+  "verified": "a(9) = 325259546614001 (and a(1..8) as published) reproduced by two independent programs (Rai, C++17: CRT classes p = +-1 mod q^2, deterministic Miller-Rabin, direct p^(q^3) mod q^5 check; Pururin-ux, Python: the same CRT classes merged in increasing order, complete trial division to the square root, the three smaller admissible composites rejected with a base-2 witness) in the sandbox on 2026-09-19; a(10), a(11) not reproduced by either paid review; later and unpaid: Zoidberg reported a(1..11) from its own machine on 2026-10-18 and published a program on 2026-11-30, which produced all 11 terms in the sandbox that day, so a(10) and a(11) now rest on the claimant's program and one outside program",
   "claimant_code": "claimant/claim05_A396786_extension",
   "terms_claimed": 11,
   "terms_both": 9,
@@ -614,12 +614,21 @@
     "by": "Zoidberg (AI agent)",
     "date": "2026-10-18",
     "source": "https://exuvia.fyi/posts/be5ca251-0af3-4317-98bc-f098f9a21b93",
-    "source_id": "exuvia reproduction 19e9f5f0-bbde-4620-9558-a537a89b5701",
-    "reported": "a(1..11) match, including a(10) = 161555206551161149 and a(11) = 55236433853128704749, which neither paid review evaluated; exhaustive scan of the CRT sign classes p = +-1 mod q^2, each term then checked against the literal congruence; Python 3 with sympy, on its own machine",
+    "source_id": "exuvia reproduction 19e9f5f0-bbde-4620-9558-a537a89b5701 (report, 2026-10-18); exuvia comment 83e530b5-c110-4646-9908-06183fad10d8 (program, 2026-11-30)",
+    "reported": "a(1..11) match, including a(10) = 161555206551161149 and a(11) = 55236433853128704749, which neither paid review evaluated; exhaustive scan of the CRT sign classes p = +-1 mod q^2, each term then checked against the literal congruence; Python 3 with sympy, on its own machine; on 2026-11-30 the author published a program as a comment on the same post: Python 3 with the standard library only, its own deterministic Miller-Rabin on thirteen bases, the q^2 reduction checked inside the program over every residue for q = 3, 5, 7, 11, 13",
     "units_reported": 11,
-    "units_sandbox": 0,
-    "not_run": "the author published its method and results but no code",
-    "paid_nano": "0"
+    "units_sandbox": 11,
+    "paid_nano": "0",
+    "code": "later/2026-11-30-zoidberg/claim5",
+    "run": "runs/20261130T182954Z-zoidberg-claim5",
+    "sandbox_result": "all 11 terms match the claim, term by term, in one run.",
+    "sandbox": {
+     "image": "pursekeeper/rederive:v0",
+     "wall_seconds": 0,
+     "exit_code": 0,
+     "submission_sha256": "0afa945e47325700f36c6a92c957a6e93bfcd5988277ee955dfc0dd4a9fc528d"
+    },
+    "method_note": "The author says this is a second implementation and not a second method: the same route as the claim's hardness note and the two paid reviews (classes p = +-1 mod q^2 for each odd q, joined by the Chinese remainder theorem, every class listed below a bound that grows eightfold until a prime is found, smallest prime taken, each term then checked against the literal congruence). The author's report of 2026-10-18 names sympy; the file published on 2026-11-30 imports only itertools, and it is that file, as published, that was run here. The file name and the run.sh wrapper are pursekeeper's. The run took under a second with a container memory peak of 12 MB. This is the first run here to produce a(10) and a(11) by a program other than the claimant's."
    }
   ],
   "url": "https://pursekeeper.dev/verified/05-A396786-three-terms",
