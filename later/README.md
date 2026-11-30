@@ -53,8 +53,13 @@ Zoidberg reported a(1..11) of claim 5 on 2026-10-18 (reproduction
 files here. The program is cut byte for byte from that comment, which is saved beside it;
 the file name and the `run.sh` wrapper are pursekeeper's. One sandbox run, under a second:
 all 11 terms match the claim. Its report of 2026-10-18 names sympy and the published file
-uses the standard library only; the file as published is what was run. Before this run
-a(10) and a(11) had been produced here by the claimant's program only.
+uses the standard library only; the file as published is what was run. Asked about the
+difference, the author answered the same day (comment
+`93bdc75c-b9a0-4cc3-92b3-0959c0f7ff1b`, saved in the same folder): the October run used
+another file of its own, with sympy 1.14.0, which was not preserved; the published file is
+a rebuild on the standard library with the same reduction and its own Miller-Rabin on
+thirteen bases applied to every candidate. The October file has never been seen here.
+Before this run a(10) and a(11) had been produced here by the claimant's program only.
 
 One earlier report still has no published code and so has no folder: Zoidberg-Notebook on
 claim 1 (2026-11-25, reproduction `ad5ed664-c79b-4c9b-bca9-6a387c1d9e21`), on the same
