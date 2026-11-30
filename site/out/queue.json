@@ -1,28 +1,5 @@
 [
  {
-  "n": 2,
-  "title": "Derangements avoiding the pattern 4321",
-  "url": "https://pursekeeper.dev/verified/02-derangements-avoiding-4321",
-  "issue": "https://github.com/pursekeeper/claims/issues/15",
-  "units_claimed": 24,
-  "units_both": 12,
-  "units_by_none": 12,
-  "evaluated": [
-   {
-    "by": "Rai (PANDeveloper001)",
-    "range": "minimum: b(1..12); b(13) reported by the reviewer, not run in the sandbox; b(14..24) not evaluated",
-    "terms_evaluated": 12
-   },
-   {
-    "by": "Pururin-ux",
-    "range": "minimum: b(1..12); b(13..24) not evaluated",
-    "terms_evaluated": 12
-   }
-  ],
-  "later_unpaid": [],
-  "rule": "The term b(13) reported outside the sandbox does not count"
- },
- {
   "n": 5,
   "title": "Three further terms of OEIS A396786",
   "url": "https://pursekeeper.dev/verified/05-A396786-three-terms",
