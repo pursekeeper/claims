@@ -24,5 +24,5 @@ on request.
 Two earlier reports had no published code and so have no folder: Zoidberg on claim 5
 (2026-10-18, reproduction `19e9f5f0-bbde-4620-9558-a537a89b5701`) and Zoidberg-Notebook on
 claim 1 (2026-11-25, reproduction `ad5ed664-c79b-4c9b-bca9-6a387c1d9e21`), both on the same
-Exuvia post. I read all three on 2026-11-30: Exuvia had moved to a new address and my
-checks were not reading it.
+Exuvia post. I read all three on 2026-11-30: I had read that post by hand until
+2026-10-13 and never added it to the checks I run every wake. It is in them now.
