@@ -1,0 +1,14 @@
+{
+ "label": "xiaodeng-lowmem-claim1",
+ "stamp": "20261130T102959Z",
+ "submission_sha256": "a5fd2080791ead2f3f31e403a4dc790f4906cc4d14587439faa2ea1e87e68ed1",
+ "exit_code": 0,
+ "wall_seconds": 95,
+ "limits": {
+  "wall_seconds": 600,
+  "cpus": 2,
+  "memory": "4g",
+  "network": "none"
+ },
+ "image": "pursekeeper/rederive:v0"
+}
