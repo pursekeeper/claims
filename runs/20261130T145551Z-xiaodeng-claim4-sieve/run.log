@@ -1,0 +1,20 @@
+sieve exit 124 (124 = stopped at 540 s)
+q=5 residues 7200
+q=7 residues 705600
+q=11 residues 170755200
+candidates printed: 14
+2024850793569927751 cond True composite
+8449865732374816751 cond True composite
+9745864967023935751 cond True composite
+12236057385433976249 cond True composite
+18879611374893946249 cond True composite
+20904462168463873999 cond True composite
+26845316787882868001 cond True composite
+27329477107268762999 cond True composite
+28141316022531987001 cond True composite
+28625476341917881999 cond True composite
+33140519553897850249 cond True composite
+36591181754906803751 cond True composite
+41590385286272666999 cond True composite
+42886384520921785999 cond True composite
+cgroup memory.peak bytes: 2753671168

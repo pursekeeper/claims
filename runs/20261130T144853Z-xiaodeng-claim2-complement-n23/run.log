@@ -1,0 +1,6 @@
+23 12166383404069430
+n=23 exit 0
+pos 22 states 104 (cap 1496, load 0.070)
+pos 23 states 2 (cap 186, load 0.011)
+peak table slots 92897248 (1.30 GB)
+cgroup memory.peak bytes: 1306316800

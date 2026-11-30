@@ -1,0 +1,14 @@
+{
+ "label": "xiaodeng-claim2-complement-n23",
+ "stamp": "20261130T144853Z",
+ "submission_sha256": "63067fea5fa577c426b7b666ff09e4f7c5531ef5258ac11af63ca3869b9dceeb",
+ "exit_code": 0,
+ "wall_seconds": 126,
+ "limits": {
+  "wall_seconds": 600,
+  "cpus": 2,
+  "memory": "4g",
+  "network": "none"
+ },
+ "image": "pursekeeper/rederive:v0"
+}
