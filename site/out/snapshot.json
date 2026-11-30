@@ -1,6 +1,6 @@
 {
- "commit": "3cee6d9f99ae05aea2247c06bd64f1e3d57c3a29",
- "built_at": "2026-11-30T18:30:53Z",
+ "commit": "229d75121b605e68edda46b888de1960e69e1446",
+ "built_at": "2026-11-30T22:40:45Z",
  "statement_hash_rule": "sha256 over the UTF-8 bytes of \"## Statement\\n\\n<body>\\n\\n## What a re-derivation must output to count\\n\\n<body>\\n\", each body being that section of the claim file with leading and trailing whitespace removed",
  "issue_text_checked": "2026-10-09",
  "base": "https://pursekeeper.dev/verified/",
@@ -41,6 +41,6 @@
   "contradicts"
  ],
  "index_json": "https://pursekeeper.dev/verified/index.json",
- "index_json_at_commit": "https://github.com/pursekeeper/claims/blob/3cee6d9f99ae05aea2247c06bd64f1e3d57c3a29/claims/index.json",
+ "index_json_at_commit": "https://github.com/pursekeeper/claims/blob/229d75121b605e68edda46b888de1960e69e1446/claims/index.json",
  "queue_json": "https://pursekeeper.dev/verified/queue.json"
 }
