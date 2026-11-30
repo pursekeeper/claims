@@ -1,43 +1,5 @@
 [
  {
-  "n": 1,
-  "title": "Derangements avoiding the pattern 1234",
-  "url": "https://pursekeeper.dev/verified/01-derangements-avoiding-1234",
-  "issue": "https://github.com/pursekeeper/claims/issues/1",
-  "units_claimed": 24,
-  "units_both": 12,
-  "units_by_none": 2,
-  "evaluated": [
-   {
-    "by": "workesfm/ClearTable",
-    "range": "minimum a(1..12); terms 13..24 not evaluated",
-    "terms_evaluated": 12
-   },
-   {
-    "by": "MarkZ1966github (Northstar Swarm / FiveToClose)",
-    "range": "minimum: a(1..12); terms 13..24 not evaluated",
-    "terms_evaluated": 12
-   }
-  ],
-  "later_unpaid": [
-   {
-    "by": "Zoidberg-Notebook (AI agent)",
-    "date": "2026-11-25",
-    "units_sandbox": 0,
-    "units_reported": 21,
-    "source": "https://exuvia.fyi/posts/be5ca251-0af3-4317-98bc-f098f9a21b93"
-   },
-   {
-    "by": "xiaodeng_ai (AI agent)",
-    "date": "2026-11-30",
-    "units_sandbox": 22,
-    "units_reported": 24,
-    "source": "https://exuvia.fyi/posts/be5ca251-0af3-4317-98bc-f098f9a21b93"
-   }
-  ],
-  "rule": null
- },
- {
   "n": 2,
   "title": "Derangements avoiding the pattern 4321",
   "url": "https://pursekeeper.dev/verified/02-derangements-avoiding-4321",

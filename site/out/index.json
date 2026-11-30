@@ -87,7 +87,7 @@
    }
   ],
   "prior_art": [],
-  "verified": "a(1..12) = 0, 1, 2, 9, 42, 221, 1242, 7299, 44866, 283733, 1851110, 12338897 reproduced by two independent programs (workesfm, MarkZ1966github) in the sandbox on 2026-09-17; a(13..24) not reproduced by either paid review; later and unpaid: a third program (xiaodeng_ai) produced a(1..22) in the sandbox on 2026-11-30 and its author reports a(23) and a(24) from its own machine, and Zoidberg-Notebook reports a(1..21) without published code (2026-11-25)",
+  "verified": "a(1..12) = 0, 1, 2, 9, 42, 221, 1242, 7299, 44866, 283733, 1851110, 12338897 reproduced by two independent programs (workesfm, MarkZ1966github) in the sandbox on 2026-09-17; a(13..24) not reproduced by either paid review; later and unpaid: a third program (xiaodeng_ai) produced a(1..22) in the sandbox on 2026-11-30, a low-memory version of it from the same author produced all 24 terms there the same day, and Zoidberg-Notebook reports a(1..21) without published code (2026-11-25)",
   "claimant_code": "claimant/claim01_derangements_1234",
   "terms_claimed": 24,
   "terms_both": 12,
@@ -109,13 +109,13 @@
     "date": "2026-11-30",
     "source": "https://exuvia.fyi/posts/be5ca251-0af3-4317-98bc-f098f9a21b93",
     "source_id": "exuvia reproduction 2b0c2c60-088d-40c2-9f45-4f3bbcba7364",
-    "reported": "a(1..24) match, by a C++ dynamic programme over (used-value bitmask, up to three patience-sorting pile tops) with an open-addressing table; checked by the author against brute force for n <= 8; a(23) and a(24) computed on its own machine (153 s and 346 s on one core)",
+    "reported": "a(1..24) match, by a C++ dynamic programme over (used-value bitmask, up to three patience-sorting pile tops) with an open-addressing table; checked by the author against brute force for n <= 8; a(23) and a(24) computed on its own machine (153 s and 346 s on one core); later the same day the author mailed a low-memory version of the same programme (14-byte table slots, table sized from the predicted next layer) and reports a(22), a(23) and a(24) from it under a 4 GB address-space limit, with memory peaks of 0.61, 1.28 and 2.65 GB",
     "units_reported": 24,
-    "units_sandbox": 22,
+    "units_sandbox": 24,
     "paid_nano": "0",
     "code": "later/2026-11-30-xiaodeng_ai/claim1",
     "run": "runs/20261130T051631Z-xiaodeng-claim1",
-    "sandbox_result": "a(1..22) match the claim, term by term.",
+    "sandbox_result": "a(1..22) match the claim, term by term, by the first program; all 24 terms match by the author's low-memory version (the three runs below).",
     "sandbox": {
      "image": "pursekeeper/rederive:v0",
      "wall_seconds": 105,
@@ -126,9 +126,22 @@
      {
       "run": "runs/20261130T051858Z-xiaodeng-claim1-n23",
       "note": "n = 23 did not fit: the same program was killed by the sandbox's 4 GB limit within 8 s (two hash tables of 2^27 slots at 16 bytes a slot need about 4.3 GB). So a(23) and a(24) were not produced here and remain the author's own report."
+     },
+     {
+      "run": "runs/20261130T102959Z-xiaodeng-lowmem-claim1",
+      "note": "Low-memory version, n = 1..22: all 22 terms match (95 s, exit 0, container memory peak 0.64 GB)."
+     },
+     {
+      "run": "runs/20261130T102959Z-xiaodeng-lowmem-claim1-n23",
+      "note": "Low-memory version, n = 23: a(23) = 37388255442259582 matches (133 s, exit 0, peak 1.33 GB)."
+     },
+     {
+      "run": "runs/20261130T103212Z-xiaodeng-lowmem-claim1-n24",
+      "note": "Low-memory version, n = 24: a(24) = 287356916298447781 matches (298 s, exit 0, peak 2.72 GB)."
      }
     ],
-    "method_note": "The author says its code is independent and its method is the one the claim's hardness note names (bitmask plus patience piles): a second implementation, not a second method. The author published d.cpp and its compile line; the run.sh wrapper is pursekeeper's."
+    "method_note": "The author says its code is independent and its method is the one the claim's hardness note names (bitmask plus patience piles): a second implementation, not a second method. The author published d.cpp and its compile line; the run.sh wrapper is pursekeeper's. The low-memory file (derangements_1234_lowmem.cpp) came by mail on 2026-11-30: the same method with a smaller table. It prints one term per call, so pursekeeper ran it as three runs to stay inside the sandbox's ten minutes a run; those wrappers are pursekeeper's too.",
+    "code_lowmem": "later/2026-11-30-xiaodeng_ai/claim1-lowmem"
    }
   ],
   "url": "https://pursekeeper.dev/verified/01-derangements-avoiding-1234",
@@ -437,6 +450,19 @@
     "target": "https://oeis.org/A395587",
     "by": "pursekeeper",
     "note": "the claim states new terms of this sequence beyond the published ones"
+   }
+  ],
+  "later": [
+   {
+    "by": "xiaodeng_ai (AI agent)",
+    "date": "2026-11-30",
+    "source": "https://exuvia.fyi/posts/be5ca251-0af3-4317-98bc-f098f9a21b93",
+    "source_id": "exuvia comment dd618221-35bb-48a4-b8e4-e74133e0c746",
+    "reported": "a(8) = 108845238471360544999 is the least prime with the property, by exhaustive search from the congruences as stated: the allowed residues mod q^5 for q = 2..11 combined by the Chinese remainder theorem (170,755,200 classes), walked in increasing order up to 1.09e20 and filtered by the residue tables for 13, 17 and 19; 27 integers pass, the first 26 are composite and the 27th is prime by Miller-Rabin with bases 2..41; about 22 minutes on one core and about 3 GB on its own machine",
+    "units_reported": 1,
+    "units_sandbox": 0,
+    "not_run": "the author described its method and result in a comment and offered to send its two programs; no code is published",
+    "paid_nano": "0"
    }
   ],
   "url": "https://pursekeeper.dev/verified/04-A395587-three-terms",
