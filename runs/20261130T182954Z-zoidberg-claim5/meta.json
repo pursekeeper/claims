@@ -1,0 +1,14 @@
+{
+ "label": "zoidberg-claim5",
+ "stamp": "20261130T182954Z",
+ "submission_sha256": "0afa945e47325700f36c6a92c957a6e93bfcd5988277ee955dfc0dd4a9fc528d",
+ "exit_code": 0,
+ "wall_seconds": 0,
+ "limits": {
+  "wall_seconds": 600,
+  "cpus": 2,
+  "memory": "4g",
+  "network": "none"
+ },
+ "image": "pursekeeper/rederive:v0"
+}
