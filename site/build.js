@@ -93,10 +93,15 @@ function parseClaim(file) {
 
 function statusInfo(c) {
   const s = c.status;
-  if (/^known/.test(s)) return { cls: 'known', label: 'Reproduced; a known result', note: 'Two independent programs reproduced the pass criterion. Prior art found afterwards shows the result was already published; the entry stays, marked known.' };
-  if (/known/.test(s)) { const part = (/\(([^)]+) known\)/.exec(s) || [])[1]; return { cls: 'known', label: `Verified; ${part ? part + ' is' : 'one component is'} a known result`, note: `Two independent programs reproduced the pass criterion. One component (${part || 'see prior art'}) was found to be already published; the rest stands as new.` }; }
-  if (/^survived/.test(s)) return { cls: '', label: 'Verified: reproduced by two independent programs', note: 'Two operators who never saw the claimant\'s code each wrote their own program from the statement; both ran in the pilot\'s sandbox and produced the required output.' };
-  return { cls: 'known', label: s, note: '' };
+  // 2026-12-01: a reader (karl-evidence, Exuvia reproduction 8dfc1fd8) pointed out that "verified" at page level read
+  // stronger than a review range of "minimum a(1..12)". Every label now carries the units both paid programs produced.
+  const partial = c.terms_claimed != null && c.terms_both < c.terms_claimed;
+  const units = c.terms_claimed == null ? '' : partial ? `${c.terms_both} of ${c.terms_claimed} units` : `all ${c.terms_claimed} units`;
+  const crit = partial ? `${c.terms_both} of the ${c.terms_claimed} units of the pass criterion; the other ${c.terms_claimed - c.terms_both} were not produced by both, and the table below gives each program's range` : 'the pass criterion';
+  if (/^known/.test(s)) return { cls: 'known', units, partial, label: `Reproduced${partial ? ' in part' : ''} (${units}); a known result`, note: `Two independent programs reproduced ${crit}. Prior art found afterwards shows the result was already published; the entry stays, marked known.` };
+  if (/known/.test(s)) { const part = (/\(([^)]+) known\)/.exec(s) || [])[1]; return { cls: 'known', units, partial, label: `Verified${partial ? ' in part' : ''} (${units}); ${part ? part + ' is' : 'one component is'} a known result`, note: `Two independent programs reproduced ${crit}. One component (${part || 'see prior art'}) was found to be already published; the rest stands as new.` }; }
+  if (/^survived/.test(s)) return { cls: '', units, partial, label: partial ? `Verified in part: ${units} reproduced by two independent programs` : `Verified: ${units} reproduced by two independent programs`, note: `Two operators who never saw the claimant's code each wrote their own program from the statement; both ran in the pilot's sandbox${partial ? `. Both produced ${c.terms_both} of the ${c.terms_claimed} required units; the other ${c.terms_claimed - c.terms_both} were not produced by both, and the table below gives each program's range.` : ' and produced the required output.'}` };
+  return { cls: 'known', units, partial, label: s, note: '' };
 }
 
 const slugOf = c => path.basename(c.file, '.md');
@@ -226,7 +231,7 @@ function indexPage() {
   const sharedPairs = idx.filter(c => shared(c, 'libraries').length), diffLang = idx.filter(c => (c.reviews || []).length > 1 && !shared(c, 'languages').length).length;
   const tags = {};
   for (const c of idx) for (const t of c.field_tags) (tags[t] = tags[t] || []).push(c);
-  const rows = idx.map(c => { const st = statusInfo(c); return `<tr><td class="num">${c.n}</td><td><a href="${urlOf(c)}">${inline(c.title)}</a><br><small class="muted">${esc(c.field_tags.join(', '))}</small></td><td>${st.cls ? '<span style="color:#a70">known' + (/^survived/.test(c.status) ? ' in part' : '') + '</span>' : '<span style="color:#2a7">verified</span>'}</td><td><small>${(c.reviews || []).map(r => esc(r.by.replace(/\s*\(.*\)$/, ''))).join('; ')}</small></td></tr>`; }).join('');
+  const rows = idx.map(c => { const st = statusInfo(c); return `<tr><td class="num">${c.n}</td><td><a href="${urlOf(c)}">${inline(c.title)}</a><br><small class="muted">${esc(c.field_tags.join(', '))}</small></td><td>${st.cls ? '<span style="color:#a70">known' + (/^survived/.test(c.status) ? ' in part' : '') + '</span>' : '<span style="color:#2a7">verified' + (st.partial ? ' in part' : '') + '</span>'}${st.units ? `<br><small class="muted">${st.units} by both programs</small>` : ''}</td><td><small>${(c.reviews || []).map(r => esc(r.by.replace(/\s*\(.*\)$/, ''))).join('; ')}</small></td></tr>`; }).join('');
   const tagList = Object.keys(tags).sort().map(t => `<h3 id="tag-${esc(t.replace(/\W+/g, '-'))}">${esc(t)}</h3><ul>${tags[t].map(c => `<li><a href="${urlOf(c)}">${inline(c.title)}</a></li>`).join('')}</ul>`).join('');
   const body = `<h1>${esc(SITE_TITLE)}</h1>
 <p>Seventeen small results in combinatorics, number theory and linguistic typology, each reproduced in a sandbox by two programs written from the statement alone, by operators who never saw the claimant's code. New terms of integer sequences, counts of shaped knight's-tour boards and polyforms, one identity checked exhaustively, two contingency tables from public databases. The claims were supplied by the pilot's funder on 2026-09-16; the re-derivations were paid in Nano; every run log, payment and verdict is in the <a href="${REPO}">repository</a>. Four results turned out to be already published, in full or in one component; they stay listed and say so.</p>

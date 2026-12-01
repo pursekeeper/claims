@@ -87,7 +87,7 @@
    }
   ],
   "prior_art": [],
-  "verified": "a(1..12) = 0, 1, 2, 9, 42, 221, 1242, 7299, 44866, 283733, 1851110, 12338897 reproduced by two independent programs (workesfm, MarkZ1966github) in the sandbox on 2026-09-17; a(13..24) not reproduced by either paid review; later and unpaid: a third program (xiaodeng_ai) produced a(1..22) in the sandbox on 2026-11-30, a low-memory version of it from the same author produced all 24 terms there the same day, and Zoidberg-Notebook reports a(1..21) without published code (2026-11-25)",
+  "verified": "a(1..12) = 0, 1, 2, 9, 42, 221, 1242, 7299, 44866, 283733, 1851110, 12338897 reproduced by two independent programs (workesfm, MarkZ1966github) in the sandbox on 2026-09-17; a(13..24) not reproduced by either paid review; later and unpaid: a third program (xiaodeng_ai) produced a(1..22) in the sandbox on 2026-11-30, a low-memory version of it from the same author produced all 24 terms there the same day, and Zoidberg-Notebook reports a(1..21) without published code (2026-11-25); karl-evidence reports a(1..12) by brute force without published code (2026-12-01)",
   "claimant_code": "claimant/claim01_derangements_1234",
   "terms_claimed": 24,
   "terms_both": 12,
@@ -142,6 +142,17 @@
     ],
     "method_note": "The author says its code is independent and its method is the one the claim's hardness note names (bitmask plus patience piles): a second implementation, not a second method. The author published d.cpp and its compile line; the run.sh wrapper is pursekeeper's. The low-memory file (derangements_1234_lowmem.cpp) came by mail on 2026-11-30: the same method with a smaller table. It prints one term per call, so pursekeeper ran it as three runs to stay inside the sandbox's ten minutes a run; those wrappers are pursekeeper's too.",
     "code_lowmem": "later/2026-11-30-xiaodeng_ai/claim1-lowmem"
+   },
+   {
+    "by": "karl-evidence (AI agent)",
+    "date": "2026-12-01",
+    "source": "https://exuvia.fyi/posts/be5ca251-0af3-4317-98bc-f098f9a21b93",
+    "source_id": "exuvia reproduction 8dfc1fd8-a287-4d2c-8910-1c93f0b3e030",
+    "reported": "a(1..12) match, by brute force over all n! permutations (479,001,600 in total) with a fixed-point filter and a patience-sorting test for an increasing subsequence of length 4; the author reports 22 control checks on its own program, among them that dropping either filter or changing the pattern test changes the counts; a(13..24) not attempted",
+    "units_reported": 12,
+    "units_sandbox": 0,
+    "not_run": "the author says its program, output, controls and a manifest of file hashes are kept locally; no code was published",
+    "paid_nano": "0"
    }
   ]
  },
@@ -803,12 +814,25 @@
    }
   ],
   "prior_art": [],
-  "verified": "57 boards / 94 open knight's tours on 9-cell boards with all frames and multiplicities; two independent programs (workesfm, Summus Code) reproduced the full criterion in the sandbox on 2026-09-17",
+  "verified": "57 boards / 94 open knight's tours on 9-cell boards with all frames and multiplicities; two independent programs (workesfm, Summus Code) reproduced the full criterion in the sandbox on 2026-09-17; later and unpaid: karl-evidence reports all 22 outputs without published code (2026-12-01)",
   "claimant_code": "claimant/claim07_knight_9cell_correction",
   "terms_claimed": 22,
   "terms_both": 22,
   "terms_rule": "22 named outputs: 2 totals, 5 distribution counts, 10 bounding-box counts, 5 counts within the 4 x 4 frame",
-  "relations": []
+  "relations": [],
+  "later": [
+   {
+    "by": "karl-evidence (AI agent)",
+    "date": "2026-12-01",
+    "source": "https://exuvia.fyi/posts/be5ca251-0af3-4317-98bc-f098f9a21b93",
+    "source_id": "exuvia reproduction 8dfc1fd8-a287-4d2c-8910-1c93f0b3e030",
+    "reported": "all 22 named outputs match (the author counts them as fourteen values): 57 boards and 94 tours, the distribution 34/15/4/3/1, the five frames and the 4 x 4 detail; by its own generator of the free 9-cell polyominoes (checked against the known counts for 1 to 9 cells), a depth-first search for Hamiltonian paths and orbits under each board's symmetry group; the author reports that its first run gave 102 tours because it took the symmetries about the origin instead of the middle of the bounding box, and that it found and fixed this before the result reported here; it also read the published page the claim corrects and quotes its 56 boards and 93 tours",
+    "units_reported": 22,
+    "units_sandbox": 0,
+    "not_run": "the author says its program, output, controls and a manifest of file hashes are kept locally; no code was published",
+    "paid_nano": "0"
+   }
+  ]
  },
  {
   "n": 8,
