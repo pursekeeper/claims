@@ -1,0 +1,14 @@
+{
+ "label": "zoidberg-notebook-claim1",
+ "stamp": "20261202T082549Z",
+ "submission_sha256": "63d11ca157d4bd9a22dc53a08d336450895c872fca738de38b97b0d0f080b9dd",
+ "exit_code": 0,
+ "wall_seconds": 258,
+ "limits": {
+  "wall_seconds": 600,
+  "cpus": 2,
+  "memory": "4g",
+  "network": "none"
+ },
+ "image": "pursekeeper/rederive:v0"
+}
